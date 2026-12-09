@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-112631-F217-BCSRemark43PathCHSSingleTermFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P_n$ be the simple path on $n$ vertices and let $\\lambda(P_n)$ be its adjacency eigenvalues counted with multiplicity. Let $X$ have the standard exponential distribution. Write $h_d$ for the complete homogeneous symmetric polynomial\n\n$$\nh_d(x_1,\\ldots,x_n)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le n} x_{i_1}\\cdots x_{i_d}.\n$$\n\nDoes the single-term formula from Remark 4.3 hold for every integer $n\\ge 1$ and every even integer $d\\ge 2$ with $d/2\\le n+1$?\n\n$$\n\\|P_n\\|_{X,d}^{\\,d}\n= h_d(\\lambda(P_n))\n= \\frac{n^2+n-d}{(n+d)(n+d+1)}\\binom{n+d+1}{d/2}\n$$",
+          "title": "Single-term formula for the complete homogeneous symmetric norm of a path (Bouthat–Chávez–Sheng, Remark 4.3)",
+          "value": "The formula would replace the integer-indexed sum in Remark 4.3 with a single binomial coefficient. The weak cutoff makes its validity at the boundary part of the question."
+        },
+        "zh": {
+          "statement": "设 $P_n$ 是有 $n$ 个顶点的简单路径图，$\\lambda(P_n)$ 是其邻接矩阵的特征值，按重数计入。设 $X$ 服从标准指数分布，记 $h_d$ 为完全齐次对称多项式。\n\n$$\nh_d(x_1,\\ldots,x_n)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le n} x_{i_1}\\cdots x_{i_d}.\n$$\n\n对任意整数 $n\\ge 1$ 和满足 $d/2\\le n+1$ 的偶整数 $d\\ge 2$，注 4.3 的下列单项公式是否成立？\n\n$$\n\\|P_n\\|_{X,d}^{\\,d}\n= h_d(\\lambda(P_n))\n= \\frac{n^2+n-d}{(n+d)(n+d+1)}\\binom{n+d+1}{d/2}\n$$",
+          "title": "路径图完全齐次对称范数的单项公式（Bouthat–Chávez–Sheng，注 4.3）",
+          "value": "若公式成立，注 4.3 中对整数指标求和的表达式可化为一个二项式系数乘以有理因子。原文的不等式允许取等，因此问题也涵盖边界情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ludovick Bouthat",
+          "Ángel Chávez",
+          "Sam Sheng"
+        ],
+        "locator": "§4.1, Remark 4.3, final displayed equality following “In particular, if n+1 ≥ d/2”, printed and PDF p. 18.",
+        "path": "README.md",
+        "prior_credit": "Bouthat, Chávez, and Sheng state the formula at the end of Remark 4.3 in arXiv:2606.17356v1. TrureTuring’s PathCHSNormBCSRemark43ClosedRefutation.result gives a counterexample at n = 2 and d = 6. The CHS value is 1, while the proposed expression is 0.",
+        "revision": "6b8516a09b779165421d092bd6c694cebb37149b",
+        "sha256": "a0a27587cc746fa722fd26761258b30ba98e2479fe3060b53f14a13a2f84fa08"
+      },
+      "state": "preparing",
+      "target_digest": "44a51b073b885de14174b586b993713284153bd67b0b076311793126f5568254"
+    }
+  }
 }
