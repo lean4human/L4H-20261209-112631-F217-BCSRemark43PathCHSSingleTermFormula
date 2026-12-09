@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 1 the entry test gives the zero matrix. For n = 2 the diagonal vanishes and both off-diagonal entries are one.",
+      "clause": "path-spectrum",
+      "conclusion": "The matrix and Hermitian instance supply the adjacency spectrum evaluated in the scalar on the left of the final formula.",
+      "definitions": "The entry test is exactly adjacency of consecutive vertices in either order. The symmetric real matrix has a real eigenvalue multiset indexed by Fin n.",
+      "dependencies": "The proof of Hermitian symmetry uses Mathlib SimpleGraph.pathGraph_adj, SimpleGraph.adjMatrix and isHermitian_adjMatrix.",
+      "hypotheses": "The sole graph parameter is n. The source domain n ≥ 1 admits the finite simple path including the one-vertex graph.",
+      "nonvacuity": "The path at n = 2 has distinct eigenvalues 1 and −1. Their signs and multiplicities are retained in the evaluation.",
+      "quantifiers": "For each positive vertex count n, the adjacency matrix is indexed by all n elements of Fin n in the two coordinates.",
+      "scope_and_credit": "Proposition 2.1(a) on page 4 records the path adjacency spectrum as a multiset. Remark 4.3 uses that same path and its CHS evaluation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-vertex path has CHS value zero in positive degree. The symmetric polynomial makes the evaluation independent of the order used by the eigenvalue vector.",
+      "clause": "chs-norm-power",
+      "conclusion": "Equations (4.1) and (4.2) identify the same degree-d coefficient and (4.3) pairs the norm power with h_d. The Lean left-hand side is that scalar.",
+      "definitions": "Each weakly increasing index tuple in the manuscript gives one total-degree-d monomial. MvPolynomial.hsymm gives that polynomial and eval substitutes the signed eigenvalues.",
+      "dependencies": "The norm interpretation uses equations (4.1)–(4.3). Lean needs only the Mathlib Hermitian spectrum and the evaluation of the CHS polynomial.",
+      "hypotheses": "The source identifies the norm power for the standard exponential law in positive even degree. The frozen proposition supplies that degree condition explicitly.",
+      "nonvacuity": "For P₂ at d = 6 the eigenvalues 1 and −1 give the seven alternating monomials with sum one. Thus the left side has a concrete nonzero value in the domain.",
+      "quantifiers": "The same adjacency eigenvalue list is used for every admissible degree d and the CHS polynomial has degree exactly d.",
+      "scope_and_credit": "Section 4.1 of Bouthat, Chávez and Sheng supplies the standard exponential norm identification. The frozen formula is about that norm raised to d.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least path order n = 1 and degree d = 2 are both allowed. At n = 2 and d = 6, the cutoff holds as equality.",
+      "clause": "domain-and-cutoff",
+      "conclusion": "The positive equality must hold at each pair satisfying all four premises, including every permitted pair with d/2 equal to n+1.",
+      "definitions": "The positive integer domains are represented by natural numbers with explicit lower bounds. Even d makes its natural quotient by two exact.",
+      "dependencies": "Lean uses only natural arithmetic and Even for the premises. The d/2 index agrees with the source because d is even.",
+      "hypotheses": "The opening sentence of Remark 4.3 gives n ≥ 1 and even d ≥ 2. Its final sentence adds the explicit hypothesis n+1 ≥ d/2.",
+      "nonvacuity": "For every positive n, d = 2 meets the cutoff. The pair (2,6) also meets every premise and lies on the boundary.",
+      "quantifiers": "The two universal binders range over all vertex counts n and degrees d, with the premises restricting the pair before imposing the equality.",
+      "scope_and_credit": "The universal range and weak cutoff both come from Bouthat, Chávez and Sheng, Remark 4.3. The cutoff attaches to the final displayed formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (2,6) the numerator is zero and the denominator is 72. The CHS value is one, so this permitted boundary pair refutes the universally quantified equality.",
+      "clause": "single-term-equality",
+      "conclusion": "Using the norm-power identity from Section 4.1, the Lean proposition asserts exactly the final positive equality with the rational factor times the binomial.",
+      "definitions": "The numerator is the real expression n²+n−d, and the denominator is the real product (n+d)(n+d+1). Nat.choose evaluates the binomial before coercion to ℝ.",
+      "dependencies": "The formula uses real division and multiplication together with Mathlib Nat.choose. The CHS definition supplies the only spectral expression in the equality.",
+      "hypotheses": "The given lower bounds make both denominator factors positive. Parity makes d/2 the integer lower index used by the paper.",
+      "nonvacuity": "At (2,2) the numerator is four, the denominator is twenty and the binomial is five, giving one as on the spectral side.",
+      "quantifiers": "There is one real equality at each admissible pair (n,d). The binomial arguments use the same two parameters as the spectral CHS value.",
+      "scope_and_credit": "The printed formula belongs to Bouthat, Chávez and Sheng. TrureTuring records a later formal refutation as PathCHSNormBCSRemark43ClosedRefutation.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "76ffd678089f6ba27af3fec36b5c35b538c94aead9f75e2673337da62eb535e0",
+  "repository": "lean4human/L4H-20261209-112631-F217-BCSRemark43PathCHSSingleTermFormula",
+  "reviewer_operation": "site-review-ib6ssMSow3C4kcr0WOocVVRiyiWNtaQmfRiFvT_4HQs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The arXiv v1 PDF establishes the multiset interpretation of the adjacency spectrum in §2.1 and identifies the standard exponential norm power with h_d in §4.1 on page 17. On page 18 the opening of Remark 4.3 supplies the quantifiers and its final paragraph supplies the inclusive cutoff and the single-term expression. The frozen manuscript and Lean cover the positive equality with the same spectrum, degrees, real factor and binomial indices. The final display is reviewed in full, including the boundary witness. The frozen target records the authors’ statement and the disproof is credited to TrureTuring.",
+  "source_digest": "a0a27587cc746fa722fd26761258b30ba98e2479fe3060b53f14a13a2f84fa08",
+  "target_id": "proposition"
+}

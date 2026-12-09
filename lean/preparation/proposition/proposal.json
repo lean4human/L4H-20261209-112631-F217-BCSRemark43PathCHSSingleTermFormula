@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P_n$ be the simple path on $n$ vertices and let $\\lambda(P_n)$ be its adjacency eigenvalues counted with multiplicity.",
+      "id": "path-spectrum",
+      "lean_fragment": "def BouthatChavezShengPath.adj (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=\n  Matrix.of (fun i j => if (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i then 1 else 0)\n\ntheorem BouthatChavezShengPath.adjHermitian (n : ℕ) :\n    (BouthatChavezShengPath.adj n).IsHermitian := by\n  classical\n  simpa only [BouthatChavezShengPath.adj, SimpleGraph.adjMatrix, SimpleGraph.pathGraph_adj] using\n    (SimpleGraph.pathGraph n).isHermitian_adjMatrix ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $X$ have the standard exponential distribution. Write $h_d$ for the complete homogeneous symmetric polynomial\n\n$$\nh_d(x_1,\\ldots,x_n)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le n} x_{i_1}\\cdots x_{i_d}.\n$$",
+      "id": "chs-norm-power",
+      "lean_fragment": "noncomputable def BouthatChavezShengPath.chs (n d : ℕ) : ℝ :=\n  MvPolynomial.eval (BouthatChavezShengPath.adjHermitian n).eigenvalues\n    (MvPolynomial.hsymm (Fin n) ℝ d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the single-term formula from Remark 4.3 hold for every integer $n\\ge 1$ and every even integer $d\\ge 2$ with $d/2\\le n+1$?",
+      "id": "domain-and-cutoff",
+      "lean_fragment": "∀ n d : ℕ, 1 ≤ n → 2 ≤ d → Even d → d / 2 ≤ n + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\|P_n\\|_{X,d}^{\\,d}\n= h_d(\\lambda(P_n))\n= \\frac{n^2+n-d}{(n+d)(n+d+1)}\\binom{n+d+1}{d/2}",
+      "id": "single-term-equality",
+      "lean_fragment": "    BouthatChavezShengPath.chs n d =\n      ((n : ℝ) ^ 2 + n - d) / ((n + d) * (n + d + 1)) *\n        (Nat.choose (n + d + 1) (d / 2) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6b8516a09b779165421d092bd6c694cebb37149b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition records the final displayed equality on its full printed domain, including the boundary where the resulting universal claim can be refuted.",
+      "credit": "Ludovick Bouthat, Ángel Chávez and Sam Sheng state the formula in arXiv:2606.17356v1. TrureTuring records the later formal refutation with the two-vertex path in degree six.",
+      "motivation": "Remark 4.3 proposes an explicit evaluation of the path CHS norm power with one binomial factor when half the degree is at most one more than the number of vertices.",
+      "statement": "Let $P_n$ be the simple path on $n$ vertices and let $\\lambda(P_n)$ be its adjacency eigenvalues counted with multiplicity. Let $X$ have the standard exponential distribution. Write $h_d$ for the complete homogeneous symmetric polynomial\n\n$$\nh_d(x_1,\\ldots,x_n)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le n} x_{i_1}\\cdots x_{i_d}.\n$$\n\nDoes the single-term formula from Remark 4.3 hold for every integer $n\\ge 1$ and every even integer $d\\ge 2$ with $d/2\\le n+1$?\n\n$$\n\\|P_n\\|_{X,d}^{\\,d}\n= h_d(\\lambda(P_n))\n= \\frac{n^2+n-d}{(n+d)(n+d+1)}\\binom{n+d+1}{d/2}\n$$",
+      "title": "Single-term formula for the complete homogeneous symmetric norm of a path (Bouthat–Chávez–Sheng, Remark 4.3)"
+    },
+    "zh": {
+      "contribution": "冻结命题保留最后一条显示等式的完整定义域。边界取等，因而六次情形的二顶点路径给出反例。",
+      "credit": "Ludovick Bouthat、Ángel Chávez 和 Sam Sheng 在 arXiv:2606.17356v1 中写出该式。TrureTuring 登记了后来使用二顶点路径六次值的形式化否证。",
+      "motivation": "当次数的一半至多为顶点数加一时，注 4.3 给出路径图完全齐次对称范数的一个单项求值式。",
+      "statement": "设 $P_n$ 是有 $n$ 个顶点的简单路径图，$\\lambda(P_n)$ 是其邻接矩阵的特征值，按重数计入。设 $X$ 服从标准指数分布，记 $h_d$ 为完全齐次对称多项式。\n\n$$\nh_d(x_1,\\ldots,x_n)=\\sum_{1\\le i_1\\le\\cdots\\le i_d\\le n} x_{i_1}\\cdots x_{i_d}.\n$$\n\n对任意整数 $n\\ge 1$ 和满足 $d/2\\le n+1$ 的偶整数 $d\\ge 2$，注 4.3 的下列单项公式是否成立？\n\n$$\n\\|P_n\\|_{X,d}^{\\,d}\n= h_d(\\lambda(P_n))\n= \\frac{n^2+n-d}{(n+d)(n+d+1)}\\binom{n+d+1}{d/2}\n$$",
+      "title": "路径图完全齐次对称范数的单项公式（Bouthat–Chávez–Sheng，注 4.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-112631-F217-BCSRemark43PathCHSSingleTermFormula",
+  "review_scope": {
+    "boundary_cases": "The bounds include n = 1, d = 2 and d/2 = n+1. The witness n = 2 and d = 6 lies exactly on the cutoff and the denominator is positive.",
+    "correspondence": {
+      "conclusion": "The real spectral CHS value equals the rational factor with numerator n²+n−d and denominator (n+d)(n+d+1), multiplied by the binomial with upper index n+d+1 and lower index d/2.",
+      "correspondence": "The identification of the standard exponential CHS norm to the power d with the CHS polynomial follows by comparing the coefficients in (4.1)–(4.2) and is explicit in (4.3). Substitution gives the positive equality in Lean.",
+      "definitions": "The simple path is represented by consecutive adjacency on Fin n. MvPolynomial.hsymm is evaluated on the real adjacency spectrum, counting each eigenvalue with its multiplicity.",
+      "hypotheses": "The binders cover every n ≥ 1 and every even d ≥ 2. The final display uses the inclusive condition d/2 ≤ n+1, with exact division since d is even.",
+      "reviewer": "site-review-ib6ssMSow3C4kcr0WOocVVRiyiWNtaQmfRiFvT_4HQs",
+      "scope": "The final conditional single-term equality is the registered proposition. The same remark also gives a trigonometric evaluation, a full bilateral binomial evaluation and a claim about finite bounds for that sum.",
+      "source_statement": "arXiv:2606.17356v1, §4.1, Remark 4.3, printed and PDF page 18, final display after “In particular, if n+1 ≥ d/2”. Definitions and the norm identity are in (4.1)–(4.3), page 17."
+    },
+    "dependencies": "The norm interpretation uses the paper’s equations (4.1)–(4.3). The frozen Lean statement uses Mathlib adjacency, the Hermitian spectrum, CHS polynomials and Nat.choose.",
+    "domains": "Vertex count and degree are natural numbers with the printed positive lower bounds. Matrix entries and the equality are real, and the binomial coefficient uses natural indices.",
+    "nonvacuity": "For (n,d) = (2,2) the CHS value and proposed expression both equal one. For (2,6) the admissible path has CHS value one while the expression equals zero.",
+    "preparer": "site-publication-6b8516a09b779165421d092bd6c694cebb37149b",
+    "reviewer": "site-review-ib6ssMSow3C4kcr0WOocVVRiyiWNtaQmfRiFvT_4HQs",
+    "source_sha256": "a0a27587cc746fa722fd26761258b30ba98e2479fe3060b53f14a13a2f84fa08",
+    "target_digest": "44a51b073b885de14174b586b993713284153bd67b0b076311793126f5568254"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ludovick Bouthat",
+      "Ángel Chávez",
+      "Sam Sheng"
+    ],
+    "locator": "§4.1, Remark 4.3, final displayed equality following “In particular, if n+1 ≥ d/2”, printed and PDF p. 18.",
+    "path": "README.md",
+    "prior_credit": "Bouthat, Chávez, and Sheng state the formula at the end of Remark 4.3 in arXiv:2606.17356v1. TrureTuring’s PathCHSNormBCSRemark43ClosedRefutation.result gives a counterexample at n = 2 and d = 6. The CHS value is 1, while the proposed expression is 0.",
+    "revision": "6b8516a09b779165421d092bd6c694cebb37149b",
+    "sha256": "a0a27587cc746fa722fd26761258b30ba98e2479fe3060b53f14a13a2f84fa08"
+  },
+  "source_digest": "a0a27587cc746fa722fd26761258b30ba98e2479fe3060b53f14a13a2f84fa08",
+  "sources": {
+    "README.md": {
+      "sha256": "a0a27587cc746fa722fd26761258b30ba98e2479fe3060b53f14a13a2f84fa08"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.RingTheory.MvPolynomial.Symmetric.Defs\n\n/-- The real adjacency matrix of the path on `n` vertices. -/\ndef BouthatChavezShengPath.adj (n : ℕ) : Matrix (Fin n) (Fin n) ℝ :=\n  Matrix.of (fun i j => if (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i then 1 else 0)\n\ntheorem BouthatChavezShengPath.adjHermitian (n : ℕ) :\n    (BouthatChavezShengPath.adj n).IsHermitian := by\n  classical\n  simpa only [BouthatChavezShengPath.adj, SimpleGraph.adjMatrix, SimpleGraph.pathGraph_adj] using\n    (SimpleGraph.pathGraph n).isHermitian_adjMatrix ℝ\n\n/-- The CHS polynomial of degree `d` evaluated on the path's adjacency eigenvalues. -/\nnoncomputable def BouthatChavezShengPath.chs (n d : ℕ) : ℝ :=\n  MvPolynomial.eval (BouthatChavezShengPath.adjHermitian n).eigenvalues\n    (MvPolynomial.hsymm (Fin n) ℝ d)\n\n/-- The final single-term formula in Remark 4.3, including `d / 2 = n + 1`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n d : ℕ, 1 ≤ n → 2 ≤ d → Even d → d / 2 ≤ n + 1 →\n    BouthatChavezShengPath.chs n d =\n      ((n : ℝ) ^ 2 + n - d) / ((n + d) * (n + d + 1)) *\n        (Nat.choose (n + d + 1) (d / 2) : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "44a51b073b885de14174b586b993713284153bd67b0b076311793126f5568254"
+  },
+  "target_id": "proposition"
+}

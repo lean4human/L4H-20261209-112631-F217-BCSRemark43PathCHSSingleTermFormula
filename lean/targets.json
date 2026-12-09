@@ -24,6 +24,30 @@
           "value": "若公式成立，注 4.3 中对整数指标求和的表达式可化为一个二项式系数乘以有理因子。原文的不等式允许取等，因此问题也涵盖边界情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The bounds include n = 1, d = 2 and d/2 = n+1. The witness n = 2 and d = 6 lies exactly on the cutoff and the denominator is positive.",
+        "correspondence": {
+          "conclusion": "The real spectral CHS value equals the rational factor with numerator n²+n−d and denominator (n+d)(n+d+1), multiplied by the binomial with upper index n+d+1 and lower index d/2.",
+          "correspondence": "The identification of the standard exponential CHS norm to the power d with the CHS polynomial follows by comparing the coefficients in (4.1)–(4.2) and is explicit in (4.3). Substitution gives the positive equality in Lean.",
+          "definitions": "The simple path is represented by consecutive adjacency on Fin n. MvPolynomial.hsymm is evaluated on the real adjacency spectrum, counting each eigenvalue with its multiplicity.",
+          "hypotheses": "The binders cover every n ≥ 1 and every even d ≥ 2. The final display uses the inclusive condition d/2 ≤ n+1, with exact division since d is even.",
+          "reviewer": "site-review-ib6ssMSow3C4kcr0WOocVVRiyiWNtaQmfRiFvT_4HQs",
+          "scope": "The final conditional single-term equality is the registered proposition. The same remark also gives a trigonometric evaluation, a full bilateral binomial evaluation and a claim about finite bounds for that sum.",
+          "source_statement": "arXiv:2606.17356v1, §4.1, Remark 4.3, printed and PDF page 18, final display after “In particular, if n+1 ≥ d/2”. Definitions and the norm identity are in (4.1)–(4.3), page 17."
+        },
+        "dependencies": "The norm interpretation uses the paper’s equations (4.1)–(4.3). The frozen Lean statement uses Mathlib adjacency, the Hermitian spectrum, CHS polynomials and Nat.choose.",
+        "domains": "Vertex count and degree are natural numbers with the printed positive lower bounds. Matrix entries and the equality are real, and the binomial coefficient uses natural indices.",
+        "evidence": {
+          "audit_sha256": "ae000222fbd6aa3dd9f06aa483a25987af070c82b3a0e5079b61292508c99326",
+          "owner_pull_request": 1,
+          "proposal_sha256": "76ffd678089f6ba27af3fec36b5c35b538c94aead9f75e2673337da62eb535e0"
+        },
+        "nonvacuity": "For (n,d) = (2,2) the CHS value and proposed expression both equal one. For (2,6) the admissible path has CHS value one while the expression equals zero.",
+        "preparer": "site-publication-6b8516a09b779165421d092bd6c694cebb37149b",
+        "reviewer": "site-review-ib6ssMSow3C4kcr0WOocVVRiyiWNtaQmfRiFvT_4HQs",
+        "source_sha256": "a0a27587cc746fa722fd26761258b30ba98e2479fe3060b53f14a13a2f84fa08",
+        "target_digest": "44a51b073b885de14174b586b993713284153bd67b0b076311793126f5568254"
+      },
       "source": {
         "authors": [
           "Ludovick Bouthat",
@@ -36,7 +60,7 @@
         "revision": "6b8516a09b779165421d092bd6c694cebb37149b",
         "sha256": "a0a27587cc746fa722fd26761258b30ba98e2479fe3060b53f14a13a2f84fa08"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44a51b073b885de14174b586b993713284153bd67b0b076311793126f5568254"
     }
   }
